@@ -1,0 +1,32 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 44px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  text-align: center;
+}
+
+.empty h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.empty p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.empty button {
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-small);
+  color: #ffffff;
+  background: var(--brand);
+  font-weight: 800;
+}
