@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Building2, UserRound } from "lucide-react";
 
 import { EmptyState } from "./EmptyState";
+import { PropertyGridSkeleton } from "./LoadingSkeleton";
 import { PortfolioSummary } from "./PortfolioSummary";
 import { PropertyCard } from "./PropertyCard";
 import { PropertyDrawer } from "./PropertyDrawer";
@@ -23,6 +24,8 @@ const filters: PropertyFilter[] = [
   "not_started",
 ];
 
+const FILTER_LOADING_DELAY_MS = 1000;
+
 interface DashboardProps {
   data: DashboardViewModel;
 }
@@ -38,9 +41,39 @@ function getInitials(name: string): string {
 
 export function Dashboard({ data }: DashboardProps) {
   const [selectedFilter, setSelectedFilter] = useState<PropertyFilter>("all");
+  const [loadedFilters, setLoadedFilters] = useState<PropertyFilter[]>(["all"]);
   const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (
+      data.filterCounts[selectedFilter] === 0 ||
+      loadedFilters.includes(selectedFilter)
+    ) {
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setLoadedFilters((currentFilters) => {
+        return currentFilters.includes(selectedFilter)
+          ? currentFilters
+          : [...currentFilters, selectedFilter];
+      });
+    }, FILTER_LOADING_DELAY_MS);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [data.filterCounts, loadedFilters, selectedFilter]);
+
   const closeDrawer = useCallback(() => setSelectedPropertyId(null), []);
+  const selectFilter = useCallback(
+    (filter: PropertyFilter) => {
+      if (filter === selectedFilter) {
+        return;
+      }
+
+      setSelectedFilter(filter);
+    },
+    [selectedFilter],
+  );
   const visibleProperties = useMemo(
     () => filterProperties(data.properties, selectedFilter),
     [data.properties, selectedFilter],
@@ -50,6 +83,12 @@ export function Dashboard({ data }: DashboardProps) {
     [data.properties, selectedPropertyId],
   );
   const firstName = data.owner.name.trim().split(/\s+/)[0] || "there";
+  const selectedFilterCount = data.filterCounts[selectedFilter];
+  const isFilterLoading =
+    selectedFilterCount > 0 && !loadedFilters.includes(selectedFilter);
+  const skeletonCardCount = selectedFilter === "all"
+    ? 6
+    : Math.max(3, selectedFilterCount);
 
   return (
     <main className={styles.page}>
@@ -111,7 +150,7 @@ export function Dashboard({ data }: DashboardProps) {
                 role="tab"
                 aria-controls="property-list"
                 aria-selected={selectedFilter === filter}
-                onClick={() => setSelectedFilter(filter)}
+                onClick={() => selectFilter(filter)}
               >
                 <span>{filterLabels[filter]}</span>
                 <strong>{data.filterCounts[filter]}</strong>
@@ -125,8 +164,11 @@ export function Dashboard({ data }: DashboardProps) {
             aria-labelledby={`filter-${selectedFilter}`}
             tabIndex={0}
             className={styles.results}
+            aria-busy={isFilterLoading}
           >
-            {visibleProperties.length > 0 ? (
+            {isFilterLoading ? (
+              <PropertyGridSkeleton cardCount={skeletonCardCount} />
+            ) : visibleProperties.length > 0 ? (
               <div className={styles.propertyGrid} aria-label="Properties">
                 {visibleProperties.map((property) => (
                   <PropertyCard
@@ -139,7 +181,7 @@ export function Dashboard({ data }: DashboardProps) {
             ) : (
               <EmptyState
                 isPortfolioEmpty={data.properties.length === 0}
-                onReset={() => setSelectedFilter("all")}
+                onReset={() => selectFilter("all")}
               />
             )}
           </div>
