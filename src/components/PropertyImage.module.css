@@ -1,0 +1,29 @@
+.image {
+  object-fit: cover;
+  transition: transform 320ms ease;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 9px;
+  padding: 24px;
+  color: #d7e2dd;
+  background: #294d44;
+  text-align: center;
+}
+
+.fallback span {
+  color: rgb(255 255 255 / 72%);
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+}

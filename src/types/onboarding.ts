@@ -54,11 +54,25 @@ export interface PropertyProgress {
   status: PropertyStatus;
 }
 
+export interface PropertyViewModel extends Omit<Property, "steps"> {
+  steps: NormalizedStep[];
+  progress: PropertyProgress;
+  isTargetOverdue: boolean;
+}
+
 export interface PortfolioTotals {
   totalProperties: number;
   liveProperties: number;
   needsAttention: number;
+  overdueProperties: number;
   completedSteps: number;
   totalSteps: number;
   progressPercentage: number;
+}
+
+export interface DashboardViewModel {
+  owner: Owner;
+  properties: PropertyViewModel[];
+  totals: PortfolioTotals;
+  filterCounts: Record<"all" | PropertyStatus, number>;
 }

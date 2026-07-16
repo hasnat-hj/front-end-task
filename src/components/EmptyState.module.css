@@ -1,30 +1,48 @@
 .empty {
   display: grid;
   justify-items: center;
-  gap: 12px;
-  padding: 44px 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-large);
-  background: var(--surface);
+  gap: 10px;
+  padding: 54px 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-medium);
+  background: rgb(255 255 255 / 52%);
   text-align: center;
+}
+
+.icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 4px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--brand);
+  background: var(--brand-soft);
 }
 
 .empty h2 {
   margin: 0;
-  font-size: 1.35rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .empty p {
-  max-width: 420px;
+  max-width: 430px;
   margin: 0;
   color: var(--text-secondary);
+  line-height: 1.5;
 }
 
 .empty button {
+  display: inline-flex;
   min-height: 42px;
+  align-items: center;
+  gap: 8px;
   margin-top: 8px;
-  padding: 0 18px;
-  border: 0;
+  padding: 0 16px;
+  border: 1px solid var(--brand);
   border-radius: var(--radius-small);
   color: #ffffff;
   background: var(--brand);

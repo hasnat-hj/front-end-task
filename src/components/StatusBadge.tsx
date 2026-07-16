@@ -21,5 +21,9 @@ export function StatusBadge({ status, variant = "step" }: StatusBadgeProps) {
       ? propertyLabel
       : knownStepLabels[status] ?? normalizeStatusLabel(status);
 
-  return <span className={`${styles.badge} ${styles[status] ?? styles.neutral}`}>{label}</span>;
+  return (
+    <span className={`${styles.badge} ${styles[status] ?? styles.neutral}`} data-status={status}>
+      {label}
+    </span>
+  );
 }

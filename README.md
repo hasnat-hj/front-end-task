@@ -19,6 +19,16 @@ Open [http://localhost:3000](http://localhost:3000).
 - React
 - TypeScript
 - CSS Modules
+- Zod for runtime data validation
+- Lucide for accessible interface icons
+
+## Architecture
+
+- The JSON source is imported only by a server-side repository.
+- Runtime schemas validate required fields, URLs and unique property/step identifiers.
+- A single view-model builder normalises checklists and precomputes property status, progress, overdue state, filter counts and portfolio totals.
+- The client receives presentation-ready data and owns only filter and drawer state.
+- Suspense provides the simulated loading state, while the route error boundary provides a retry path for invalid or unavailable data.
 
 ## Assumptions
 
@@ -28,6 +38,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - Unknown statuses receive a neutral fallback.
 - Missing images use a designed placeholder.
 - The step definitions control checklist order.
+- Properties needing action are shown first, then ordered by target date within each status.
 
 ## AI usage
 
@@ -40,10 +51,11 @@ The relevant transcript notes are available in the `ai-sessions` directory.
 - `npm run lint`
 - `npx tsc --noEmit`
 - `npm run build`
+- `npm audit --omit=dev`
+- Browser checks at desktop and mobile widths
 
 ## With more time
 
-- Add automated tests for status and progress calculations.
-- Improve focus trapping in the detail drawer.
-- Add sorting by target date.
+- Add automated unit tests for status, schema and date edge cases.
 - Persist filter selection in the URL.
+- Replace placeholder image URLs with a managed property photography pipeline.
