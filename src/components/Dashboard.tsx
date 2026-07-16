@@ -24,7 +24,7 @@ const filters: PropertyFilter[] = [
   "not_started",
 ];
 
-const FILTER_LOADING_DELAY_MS = 2500;
+const FILTER_LOADING_DELAY_MS = 1000;
 
 interface DashboardProps {
   data: DashboardViewModel;
@@ -45,7 +45,10 @@ export function Dashboard({ data }: DashboardProps) {
   const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (loadedFilters.includes(selectedFilter)) {
+    if (
+      data.filterCounts[selectedFilter] === 0 ||
+      loadedFilters.includes(selectedFilter)
+    ) {
       return;
     }
 
@@ -58,7 +61,7 @@ export function Dashboard({ data }: DashboardProps) {
     }, FILTER_LOADING_DELAY_MS);
 
     return () => window.clearTimeout(timeoutId);
-  }, [loadedFilters, selectedFilter]);
+  }, [data.filterCounts, loadedFilters, selectedFilter]);
 
   const closeDrawer = useCallback(() => setSelectedPropertyId(null), []);
   const selectFilter = useCallback(
@@ -80,10 +83,12 @@ export function Dashboard({ data }: DashboardProps) {
     [data.properties, selectedPropertyId],
   );
   const firstName = data.owner.name.trim().split(/\s+/)[0] || "there";
-  const isFilterLoading = !loadedFilters.includes(selectedFilter);
+  const selectedFilterCount = data.filterCounts[selectedFilter];
+  const isFilterLoading =
+    selectedFilterCount > 0 && !loadedFilters.includes(selectedFilter);
   const skeletonCardCount = selectedFilter === "all"
     ? 6
-    : Math.max(3, data.filterCounts[selectedFilter]);
+    : Math.max(3, selectedFilterCount);
 
   return (
     <main className={styles.page}>

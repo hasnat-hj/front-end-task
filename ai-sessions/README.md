@@ -1,121 +1,54 @@
-# AI Sessions
+## Implementation Summary
 
-This directory contains the relevant Codex session transcripts from the development of the Madestays Owner Onboarding Dashboard.
+The dashboard was developed in stages, beginning with requirements analysis, data modelling and status derivation, followed by the main portfolio interface, property detail drawer, loading states and edge-case refinement.
 
-## How Codex Was Used
+### Core functionality
 
-Codex was used as a development assistant for planning, implementation support, code review and validation. The final product decisions, architecture choices and acceptance of generated changes remained my responsibility.
+* Portfolio-level onboarding summary
+* Property status filtering
+* Responsive property cards
+* Complete property onboarding checklist
+* Derived progress, status and owner-action counts
+* Property detail drawer with keyboard and focus handling
+* Responsive desktop, tablet and mobile layouts
 
-## Development Process
+### Loading and empty states
 
-### 1. Requirements and Data Analysis
+A simulated one-second data-loading delay was added to demonstrate realistic loading behaviour using reusable skeleton components.
 
-Before implementation, I reviewed the supplied brief and onboarding dataset to identify:
+Filter interactions were refined so that:
 
-* The main owner journey and information hierarchy
-* Required functionality and states
-* Appropriate property-level status rules
-* Progress calculation rules
-* Missing, unordered and unexpected data
-* Features that were outside the scope of the exercise
+* filters display a loading state only when required;
+* previously loaded filters respond immediately;
+* filters with zero results skip unnecessary loading;
+* empty results display a clear message and a reset-filter action.
 
-The initial approach prioritised a small, polished and understandable application rather than adding unnecessary features.
+The original dataset contains at least one property in every available status category, so a second demonstration profile was created specifically to show the empty-filter experience:
 
-### 2. Technical Planning
+* `/` — original Charlotte Pemberton dataset
+* `/profile2` — demonstration Eleanor Hartwell dataset with no live properties
 
-The application was planned around the following stack:
+The second profile is used only to demonstrate empty-state behaviour without modifying the supplied source data.
 
-* Next.js App Router
-* React
-* TypeScript
-* CSS Modules
-* Local React state
-* No backend or database
-* No global state-management library
-* No large UI or styling framework
+### Edge-case handling
 
-The implementation was divided into small milestones so that each stage could be reviewed and validated independently.
+The implementation handles:
 
-### 3. Data Modelling and Business Logic
+* missing and unordered onboarding steps;
+* empty property checklists;
+* unknown statuses such as `on_hold`;
+* missing action-required notes;
+* long property names;
+* incomplete properties with past target dates;
+* blank image values;
+* remote image URLs returning `404` responses;
+* filters with no matching properties.
 
-The first implementation milestone focused on the data layer.
+Blank or failed property images display a designed fallback instead of a broken-image icon.
 
-This included:
+### Validation
 
-* Defining TypeScript interfaces for the supplied data
-* Using the onboarding step definitions as the source of truth
-* Normalising property checklist data
-* Sorting onboarding steps into their intended order
-* Treating missing checklist entries as not started
-* Calculating completion counts and progress percentages
-* Deriving the overall status of each property
-* Calculating portfolio-level totals
-
-Business rules were kept outside the presentation components to make them easier to test, explain and modify.
-
-### 4. Dashboard Overview
-
-The second milestone implemented the main dashboard experience:
-
-* Personalised owner header
-* Portfolio-level progress summary
-* Status filter controls
-* Responsive property card layout
-* Property progress indicators
-* Action-required counts
-* Target go-live dates
-* Missing-image fallback
-
-The visual design used CSS Modules and shared CSS variables to maintain consistent spacing, typography, colour and responsive behaviour.
-
-### 5. Property Detail Experience
-
-The next milestone added the property detail drawer, including:
-
-* Full property information
-* All expected onboarding steps
-* Step-level statuses
-* Notes where supplied
-* Overall property progress
-* Close-button interaction
-* Escape-key support
-* Responsive full-screen behaviour on smaller displays
-
-### 6. Loading, Empty and Awkward Data States
-
-The application was then reviewed against the edge cases contained in the supplied dataset.
-
-This included handling:
-
-* Simulated loading with skeleton content
-* Filters with no matching properties
-* Properties with no supplied checklist entries
-* Onboarding steps supplied in an unexpected order
-* Unknown statuses such as `on_hold`
-* Missing property images
-* Missing action-required notes
-* Very long property names
-* Incomplete properties with target dates in the past
-
-Unexpected data is displayed using safe fallbacks rather than being discarded or causing the interface to fail.
-
-### 7. Review and Refinement
-
-After the core implementation was complete, Codex was used to review the changes for:
-
-* Requirement gaps
-* Incorrect status or progress calculations
-* Accessibility concerns
-* Responsive layout issues
-* Unnecessary abstractions
-* TypeScript complexity
-* Code that would be difficult to explain or modify during an interview
-
-The implementation was refined based on concrete findings rather than automatically accepting every suggestion.
-
-### 8. Validation
-
-The final application was checked using:
+The following checks were completed successfully:
 
 ```bash
 npm run lint
@@ -123,35 +56,27 @@ npx tsc --noEmit
 npm run build
 ```
 
-Manual checks were also performed across the main interactions and edge cases, including:
+Manual browser testing covered:
 
-* Every property filter
-* Property drawer opening and closing
-* Keyboard interaction
-* Loading and empty states
-* Missing images
-* Empty checklists
-* Unknown status values
-* Long content
-* Desktop and mobile layouts
+* both profile routes;
+* all filters;
+* loading skeletons;
+* empty states and filter reset;
+* property drawer interactions;
+* image fallbacks;
+* responsive layouts;
+* browser console errors.
 
-## Human Review and Ownership
+## Deployment
 
-Although Codex assisted with parts of the planning, coding and review process, I reviewed the generated changes and remained responsible for:
+The application is deployed on Vercel:
 
-* Product and design decisions
-* Technology choices
-* Property-status rules
-* Progress calculations
-* Component structure
-* Acceptance or rejection of suggested changes
-* Manual testing
-* Final submission quality
+* [Original profile](https://madestays-frontend-demo-azure.vercel.app/)
+* [Empty-state demonstration profile](https://madestays-frontend-demo-azure.vercel.app/profile2)
 
-The final implementation was kept deliberately straightforward so that I could explain and modify it during the follow-up technical discussion.
+Development was completed using separate Git branches:
 
-## Included Sessions
+* `pre-main` for implementation and review
+* `main` for production deployment
 
-The relevant Codex transcripts are stored in this directory as JSONL files.
-
-Unrelated sessions, credentials and personal information were excluded or redacted before submission.
+Changes were merged through a pull request. Merging into `main` triggered the Vercel CI/CD deployment workflow.
