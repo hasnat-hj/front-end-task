@@ -30,6 +30,12 @@ Open [http://localhost:3000](http://localhost:3000).
 - The client receives presentation-ready data and owns only filter and drawer state.
 - Suspense provides the simulated loading state, while the route error boundary provides a retry path for invalid or unavailable data.
 
+## Project documentation
+
+- [Flagship submission plan](./docs/FLAGSHIP_PLAN.md)
+- [Quality gates](./docs/QUALITY_GATES.md)
+- [Interview playbook](./docs/INTERVIEW_PLAYBOOK.md)
+
 ## Assumptions
 
 - A property is live only when all expected onboarding steps are complete.
